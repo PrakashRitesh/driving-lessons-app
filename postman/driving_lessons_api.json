@@ -1,0 +1,934 @@
+{
+	"info": {
+		"_postman_id": "driving-lessons-api-collection",
+		"name": "Driving Lessons API",
+		"description": "Complete API collection for the Driving Lessons mobile app backend.\n\n## Getting Started\n\n1. Set the `base_url` variable to your API server (default: http://localhost:8000)\n2. Run the \"Signup\" or \"Login\" request to get an auth token\n3. The token is automatically saved and used for subsequent requests\n4. Run \"Get Current User\" to save the user_id for insight endpoints\n\n## Authentication\n\nMost endpoints require authentication. The collection automatically handles JWT tokens:\n- Login/Signup requests save the token to `auth_token` variable\n- Protected endpoints use this token in the Authorization header\n- \"Get Current User\" saves the `user_id` needed for readiness/insights endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "auth_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "lesson_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "mistake_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "insight_id",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						},
+						"description": "Check if the API is running and healthy."
+					}
+				},
+				{
+					"name": "Root",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": ["{{base_url}}"],
+							"path": [""]
+						},
+						"description": "Welcome message and API information."
+					}
+				}
+			],
+			"description": "Health check and status endpoints"
+		},
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Signup",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('auth_token', jsonData.access_token);",
+									"    pm.collectionVariables.set('user_id', jsonData.user.id);",
+									"    console.log('Token and User ID saved successfully');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Test User\",\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\",\n    \"license_type\": \"automatic\",\n    \"experience_level\": \"beginner\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/signup",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "signup"]
+						},
+						"description": "Register a new user account.\n\nLicense types: `manual`, `automatic`\nExperience levels: `beginner`, `intermediate`, `advanced`"
+					}
+				},
+				{
+					"name": "Login (Form)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('auth_token', jsonData.access_token);",
+									"    console.log('Token saved successfully. Run \"Get Current User\" to save user_id.');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "username",
+									"value": "demo@drivinglessons.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "demo123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						},
+						"description": "Login with existing credentials using OAuth2 form data.\n\nNote: Uses `username` field for the email address (OAuth2 standard).\n\nDemo account:\n- Email: demo@drivinglessons.com\n- Password: demo123\n\nAfter login, run \"Get Current User\" to save user_id for insight endpoints."
+					}
+				},
+				{
+					"name": "Login (JSON)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('auth_token', jsonData.access_token);",
+									"    console.log('Token saved successfully. Run \"Get Current User\" to save user_id.');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"demo@drivinglessons.com\",\n    \"password\": \"demo123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login/json",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login", "json"]
+						},
+						"description": "Login with existing credentials using JSON body.\n\nAlternative to the form-based login, useful for mobile apps.\n\nDemo account:\n- Email: demo@drivinglessons.com\n- Password: demo123\n\nAfter login, run \"Get Current User\" to save user_id for insight endpoints."
+					}
+				},
+				{
+					"name": "Get Current User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('user_id', jsonData.id);",
+									"    console.log('User ID saved:', jsonData.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "me"]
+						},
+						"description": "Get the current authenticated user's profile.\n\nIMPORTANT: Run this after login to save user_id, which is required for readiness and insights endpoints."
+					}
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Name\",\n    \"license_type\": \"manual\",\n    \"experience_level\": \"intermediate\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "me"]
+						},
+						"description": "Update the current user's profile."
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "logout"]
+						},
+						"description": "Logout the current user (invalidates token on client)."
+					}
+				}
+			],
+			"description": "User authentication and profile management"
+		},
+		{
+			"name": "Lessons",
+			"item": [
+				{
+					"name": "Create Lesson",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('lesson_id', jsonData.id);",
+									"    console.log('Lesson ID saved:', jsonData.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"instructor_name\": \"John Smith\",\n    \"notes\": \"Practice highway driving\",\n    \"tags\": [\"highway\", \"afternoon\"],\n    \"start_location\": {\n        \"type\": \"Point\",\n        \"coordinates\": [-74.0060, 40.7128]\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lessons",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons"]
+						},
+						"description": "Create a new driving lesson.\n\nThe lesson starts immediately with `start_time` set to now. `end_time` is null until the lesson is ended."
+					}
+				},
+				{
+					"name": "List Lessons",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lessons?limit=10&offset=0",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						},
+						"description": "Get a paginated list of the user's lessons.\n\nQuery parameters:\n- `limit`: Number of lessons per page (default: 10)\n- `offset`: Number of lessons to skip (default: 0)"
+					}
+				},
+				{
+					"name": "Get Lesson",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lessons/{{lesson_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "{{lesson_id}}"]
+						},
+						"description": "Get details of a specific lesson including mistakes."
+					}
+				},
+				{
+					"name": "Get Active Lesson",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lessons/active",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "active"]
+						},
+						"description": "Get the current active (in-progress) lesson, if any."
+					}
+				},
+				{
+					"name": "Update Lesson",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"notes\": \"Updated notes - great progress today!\",\n    \"tags\": [\"highway\", \"afternoon\", \"rain\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lessons/{{lesson_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "{{lesson_id}}"]
+						},
+						"description": "Update an existing lesson."
+					}
+				},
+				{
+					"name": "End Lesson",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"end_location\": {\n        \"type\": \"Point\",\n        \"coordinates\": [-74.0160, 40.7228]\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lessons/{{lesson_id}}/end",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "{{lesson_id}}", "end"]
+						},
+						"description": "End an active lesson.\n\nSets `end_time` to now and calculates final metrics."
+					}
+				},
+				{
+					"name": "Delete Lesson",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lessons/{{lesson_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "{{lesson_id}}"]
+						},
+						"description": "Delete a lesson and all associated data (mistakes, route points)."
+					}
+				}
+			],
+			"description": "Lesson CRUD operations"
+		},
+		{
+			"name": "Mistakes",
+			"item": [
+				{
+					"name": "Get Categories",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/mistakes/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "mistakes", "categories"]
+						},
+						"description": "Get all available mistake categories.\n\nCategories include: lane_change, speed_control, following_distance, signaling, mirror_checks, gear_selection (manual only), clutch_control (manual only), etc."
+					}
+				},
+				{
+					"name": "Add Mistake to Lesson",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('mistake_id', jsonData.id);",
+									"    console.log('Mistake ID saved:', jsonData.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"category_name\": \"lane_change\",\n    \"description\": \"Didn't check blind spot before changing lanes\",\n    \"severity\": 3,\n    \"location\": {\n        \"type\": \"Point\",\n        \"coordinates\": [-74.0100, 40.7178]\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lessons/{{lesson_id}}/mistakes",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "{{lesson_id}}", "mistakes"]
+						},
+						"description": "Add a mistake to a lesson.\n\nSeverity levels:\n- 1: Minor\n- 2: Low\n- 3: Moderate\n- 4: Significant\n- 5: Critical"
+					}
+				},
+				{
+					"name": "Get Lesson Mistakes",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lessons/{{lesson_id}}/mistakes",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "{{lesson_id}}", "mistakes"]
+						},
+						"description": "Get all mistakes for a specific lesson."
+					}
+				},
+				{
+					"name": "Update Mistake",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"description\": \"Updated description\",\n    \"severity\": 4\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/mistakes/{{mistake_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "mistakes", "{{mistake_id}}"]
+						},
+						"description": "Update an existing mistake."
+					}
+				},
+				{
+					"name": "Delete Mistake",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/mistakes/{{mistake_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "mistakes", "{{mistake_id}}"]
+						},
+						"description": "Delete a mistake."
+					}
+				}
+			],
+			"description": "Mistake tracking and categorization"
+		},
+		{
+			"name": "Route Points",
+			"item": [
+				{
+					"name": "Upload Route Points (Bulk)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"points\": [\n        {\n            \"latitude\": 40.7128,\n            \"longitude\": -74.0060,\n            \"speed_kmh\": 45.5,\n            \"timestamp\": \"2024-01-15T10:00:00Z\"\n        },\n        {\n            \"latitude\": 40.7138,\n            \"longitude\": -74.0070,\n            \"speed_kmh\": 48.2,\n            \"timestamp\": \"2024-01-15T10:00:30Z\"\n        },\n        {\n            \"latitude\": 40.7148,\n            \"longitude\": -74.0080,\n            \"speed_kmh\": 52.0,\n            \"timestamp\": \"2024-01-15T10:01:00Z\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lessons/{{lesson_id}}/route-points",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "{{lesson_id}}", "route-points"]
+						},
+						"description": "Upload GPS route points in bulk.\n\nPoints are automatically classified by segment type (highway/city) based on speed."
+					}
+				},
+				{
+					"name": "Get Route Points",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lessons/{{lesson_id}}/route-points",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "{{lesson_id}}", "route-points"]
+						},
+						"description": "Get all route points for a lesson."
+					}
+				},
+				{
+					"name": "Get Route Statistics",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lessons/{{lesson_id}}/route-points/stats",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "{{lesson_id}}", "route-points", "stats"]
+						},
+						"description": "Get calculated statistics for the route:\n- Total distance\n- Average speed\n- Max speed\n- Segment breakdown (highway vs city)"
+					}
+				},
+				{
+					"name": "Get Route GeoJSON",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/lessons/{{lesson_id}}/route-points/geojson",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "{{lesson_id}}", "route-points", "geojson"]
+						},
+						"description": "Get route as GeoJSON LineString for map visualization."
+					}
+				}
+			],
+			"description": "GPS route tracking and visualization"
+		},
+		{
+			"name": "Insights",
+			"item": [
+				{
+					"name": "Get Readiness Score",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/{{user_id}}/readiness?period_days=30",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "{{user_id}}", "readiness"],
+							"query": [
+								{
+									"key": "period_days",
+									"value": "30",
+									"description": "Number of days to analyze (7-365)"
+								}
+							]
+						},
+						"description": "Get the current readiness score (0-100).\n\nRequires user_id - run \"Get Current User\" first after login.\n\nScore interpretation:\n- 0-39: Beginner - Continue practicing\n- 40-59: Developing - Focus on weak areas\n- 60-74: Progressing - More practice needed\n- 75-89: Good - Almost ready\n- 90-100: Excellent - Ready for exam"
+					}
+				},
+				{
+					"name": "Generate Insights",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('insight_id', jsonData.id);",
+									"    console.log('Insight ID saved:', jsonData.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"period_days\": 30,\n    \"force_regenerate\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/insights/generate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "insights", "generate"]
+						},
+						"description": "Generate AI-powered insights.\n\nUses Google Gemini to analyze lessons and provide:\n- Strengths\n- Weaknesses\n- Recommendations\n- Summary narrative\n\nFalls back to rule-based analysis if AI is unavailable.\n\nSet force_regenerate to true to generate new insights even if recent ones exist."
+					}
+				},
+				{
+					"name": "Get Insights History",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/{{user_id}}/insights?limit=10",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "{{user_id}}", "insights"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get historical insights for the user.\n\nRequires user_id - run \"Get Current User\" first after login."
+					}
+				},
+				{
+					"name": "Get Weekly Summary",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/insights/weekly",
+							"host": ["{{base_url}}"],
+							"path": ["api", "insights", "weekly"]
+						},
+						"description": "Get a summary of the past week's activity:\n- Lesson count\n- Total distance\n- Total mistakes\n- Most common mistake category\n- Improvement trend\n\nGenerates a new weekly insight if one doesn't exist for the current week."
+					}
+				},
+				{
+					"name": "Get Insight by ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/insights/{{insight_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "insights", "{{insight_id}}"]
+						},
+						"description": "Get a specific insight by ID."
+					}
+				}
+			],
+			"description": "AI-powered insights and readiness scoring"
+		}
+	]
+}

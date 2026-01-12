@@ -1,0 +1,218 @@
+# ====================
+# Root Level
+# ====================
+
+# Archive files
+*.zip
+*.tar.gz
+*.rar
+
+# PDFs (assignment document)
+*.pdf
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ====================
+# Backend (Python/FastAPI)
+# ====================
+
+# Virtual Environment
+backend/venv/
+backend/.venv/
+backend/env/
+backend/.env
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+
+# Distribution
+backend/dist/
+backend/build/
+backend/*.egg-info/
+backend/.eggs/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Testing
+backend/.pytest_cache/
+backend/.coverage
+backend/htmlcov/
+backend/.tox/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Alembic
+backend/alembic/versions/*.pyc
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ====================
+# Mobile (Flutter/Dart)
+# ====================
+
+# Flutter/Dart core
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/.pub-cache/
+mobile/.pub/
+mobile/build/
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+
+# Generated files
+*.g.dart
+*.freezed.dart
+*.mocks.dart
+mobile/lib/generated_plugin_registrant.dart
+
+# IDE specific
+mobile/.idea/
+mobile/*.iml
+*.iml
+*.ipr
+*.iws
+
+# Coverage
+mobile/coverage/
+coverage/
+
+# Symbolication
+app.*.symbols
+
+# Obfuscation
+app.*.map.json
+
+# ====================
+# iOS Specific
+# ====================
+
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/Flutter.framework
+mobile/ios/Flutter/Flutter.podspec
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/app.flx
+mobile/ios/Flutter/app.zip
+mobile/ios/Flutter/flutter_assets/
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/ios/Flutter/ephemeral/
+mobile/ios/Flutter/App.framework
+mobile/ios/ServiceDefinitions.json
+mobile/ios/Runner/GeneratedPluginRegistrant.*
+
+# Xcode
+**/xcuserdata/
+**/DerivedData/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+Pods/
+.symlinks/
+**/.generated/
+
+# CocoaPods
+mobile/ios/Podfile.lock
+
+# ====================
+# Android Specific
+# ====================
+
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/*.iml
+mobile/android/gradlew
+mobile/android/gradlew.bat
+mobile/android/gradle/wrapper/
+mobile/android/captures/
+mobile/android/.externalNativeBuild/
+mobile/android/.cxx/
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+mobile/android/GeneratedPluginRegistrant.java
+
+# Gradle
+.gradle/
+local.properties
+gradle-wrapper.jar
+
+# Keystore files (never share)
+*.keystore
+*.jks
+key.properties
+
+# ====================
+# Environment Files
+# ====================
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+*.env
+
+# ====================
+# Logs
+# ====================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ====================
+# Misc
+# ====================
+*.class
+.history
+.svn/
+migrate_working_dir/
+.buildlog/
+.build/
+*.swiftpm/
+.vagrant/
+.tags*
+.sconsign.dblite

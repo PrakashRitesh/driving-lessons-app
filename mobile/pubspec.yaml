@@ -1,0 +1,124 @@
+# =============================================================================
+# Driving Lessons App - Flutter Configuration
+# =============================================================================
+# This file configures the Flutter application including dependencies,
+# assets, and build settings.
+#
+# Run `flutter pub get` after modifying this file to install dependencies.
+# =============================================================================
+
+name: driving_lessons
+description: A mobile app for driving students to log lessons, track mistakes, and receive AI-powered insights.
+
+# Prevent accidental publishing to pub.dev
+publish_to: 'none'
+
+# Application version (update for each release)
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+# =============================================================================
+# Dependencies
+# =============================================================================
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # -----------------------------------------------------------------------------
+  # UI Components
+  # -----------------------------------------------------------------------------
+  cupertino_icons: ^1.0.6           # iOS style icons
+  flutter_svg: ^2.0.9               # SVG image support
+
+  # -----------------------------------------------------------------------------
+  # State Management
+  # -----------------------------------------------------------------------------
+  provider: ^6.1.1                  # State management (Provider pattern)
+
+  # -----------------------------------------------------------------------------
+  # Navigation
+  # -----------------------------------------------------------------------------
+  go_router: ^13.0.1                # Declarative routing
+
+  # -----------------------------------------------------------------------------
+  # Networking
+  # -----------------------------------------------------------------------------
+  dio: ^5.4.0                       # HTTP client with interceptors
+
+  # -----------------------------------------------------------------------------
+  # Local Storage
+  # -----------------------------------------------------------------------------
+  flutter_secure_storage: ^9.0.0    # Secure storage for tokens
+  shared_preferences: ^2.2.2        # Simple key-value storage
+
+  # -----------------------------------------------------------------------------
+  # Maps & Location
+  # -----------------------------------------------------------------------------
+  google_maps_flutter: ^2.5.3       # Google Maps integration
+  geolocator: ^11.0.0               # GPS location services
+  permission_handler: ^11.1.0       # Permission management
+
+  # -----------------------------------------------------------------------------
+  # Charts & Visualization
+  # -----------------------------------------------------------------------------
+  fl_chart: ^0.66.0                 # Charts for insights
+  percent_indicator: ^4.2.3         # Circular progress indicators
+
+  # -----------------------------------------------------------------------------
+  # Notifications
+  # -----------------------------------------------------------------------------
+  flutter_local_notifications: ^16.3.0  # Local notifications
+
+  # -----------------------------------------------------------------------------
+  # Forms & Validation
+  # -----------------------------------------------------------------------------
+  intl: ^0.19.0                     # Internationalization & date formatting
+
+  # -----------------------------------------------------------------------------
+  # Utilities
+  # -----------------------------------------------------------------------------
+  uuid: ^4.2.2                      # UUID generation
+  equatable: ^2.0.5                 # Value equality
+  json_annotation: ^4.8.1           # JSON serialization annotations
+
+# =============================================================================
+# Development Dependencies
+# =============================================================================
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Linting
+  flutter_lints: ^3.0.1
+
+  # Code generation
+  build_runner: ^2.4.7
+  json_serializable: ^6.7.1
+
+  # Testing
+  mockito: ^5.4.4
+  network_image_mock: ^2.1.1
+
+# =============================================================================
+# Asset Configuration
+# =============================================================================
+
+flutter:
+  uses-material-design: true
+
+  # Uncomment to add custom assets
+  # assets:
+  #   - assets/images/
+  #   - assets/icons/
+
+  # Uncomment to add custom fonts
+  # fonts:
+  #   - family: CustomFont
+  #     fonts:
+  #       - asset: assets/fonts/CustomFont-Regular.ttf
+  #       - asset: assets/fonts/CustomFont-Bold.ttf
+  #         weight: 700

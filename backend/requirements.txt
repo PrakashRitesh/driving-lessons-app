@@ -1,0 +1,64 @@
+# =============================================================================
+# Driving Lessons App - Backend Dependencies
+# =============================================================================
+# This file contains all Python dependencies required for the FastAPI backend.
+# Install with: pip install -r requirements.txt
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Core Framework
+# -----------------------------------------------------------------------------
+fastapi==0.109.2              # Modern, fast web framework for building APIs
+uvicorn[standard]==0.27.1     # ASGI server for running FastAPI
+python-multipart==0.0.9       # Required for form data parsing
+
+# -----------------------------------------------------------------------------
+# Database & ORM
+# -----------------------------------------------------------------------------
+sqlalchemy==2.0.25            # SQL toolkit and ORM
+asyncpg==0.29.0               # Async PostgreSQL driver
+alembic==1.13.1               # Database migrations
+psycopg2-binary==2.9.9        # PostgreSQL adapter (for sync operations)
+greenlet==3.0.3               # Required for SQLAlchemy async
+
+# -----------------------------------------------------------------------------
+# Authentication & Security
+# -----------------------------------------------------------------------------
+python-jose[cryptography]==3.3.0  # JWT token handling
+passlib[bcrypt]==1.7.4        # Password hashing with bcrypt
+bcrypt==4.1.2                 # BCrypt password hashing algorithm
+
+# -----------------------------------------------------------------------------
+# Data Validation & Serialization
+# -----------------------------------------------------------------------------
+pydantic==2.6.1               # Data validation using Python type annotations
+pydantic-settings==2.1.0      # Settings management with Pydantic
+email-validator==2.1.0.post1  # Email validation support
+
+# -----------------------------------------------------------------------------
+# AI Integration
+# -----------------------------------------------------------------------------
+google-generativeai==0.3.2    # Google Gemini API client
+httpx==0.26.0                 # Async HTTP client for API calls
+
+# -----------------------------------------------------------------------------
+# Utilities
+# -----------------------------------------------------------------------------
+python-dotenv==1.0.1          # Load environment variables from .env file
+geopy==2.4.1                  # Geospatial calculations (distance, etc.)
+
+# -----------------------------------------------------------------------------
+# Testing
+# -----------------------------------------------------------------------------
+pytest==7.4.4                 # Testing framework
+pytest-asyncio==0.23.4        # Async test support
+pytest-cov==4.1.0             # Code coverage
+httpx==0.26.0                 # HTTP client for testing
+aiosqlite==0.19.0             # SQLite async driver for testing
+
+# -----------------------------------------------------------------------------
+# Development Tools
+# -----------------------------------------------------------------------------
+black==24.1.1                 # Code formatter
+isort==5.13.2                 # Import sorter
+flake8==7.0.0                 # Linting
